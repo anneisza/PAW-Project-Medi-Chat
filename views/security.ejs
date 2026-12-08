@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medi-Chat | Pengujian Keamanan</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f5f3;
+            margin: 0;
+            color: #333;
+        }
+
+        header {
+            background: #16836b;
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+
+        main {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 15px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+        }
+
+        h2 {
+            color: #16836b;
+        }
+
+        label {
+            display: block;
+            margin-top: 12px;
+            margin-bottom: 5px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        button, .btn {
+            display: inline-block;
+            background: #16836b;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            margin-top: 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .result {
+            background: #edf7f2;
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 6px;
+        }
+
+        .error {
+            color: #b91c1c;
+            background: #fee2e2;
+            padding: 15px;
+            margin-top: 15px;
+        }
+
+        pre {
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            background: #f4f4f4;
+            padding: 12px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #16836b;
+            color: white;
+        }
+
+        iframe {
+            width: 100%;
+            height: 85px;
+            border: 1px solid #ddd;
+            background: white;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Medi-Chat</h1>
+    <p>Pengujian Keamanan Aplikasi - Week 12</p>
+</header>
+
+<main>
+
+    <!-- 1. Validasi Server-Side -->
+    <section class="card">
+        <h2>1. Validasi Input Server-Side</h2>
+
+        <p>Pengujian nama tindakan dan tarif layanan.</p>
+
+        <form action="/security" method="POST" novalidate>
+
+            <input type="hidden" name="jenis" value="validasi">
+
+            <label>Nama Tindakan</label>
+            <input type="text" name="nama"
+                   placeholder="Masukkan nama tindakan">
+
+            <label>Tarif</label>
+            <input type="text" name="tarif"
+                   placeholder="Masukkan tarif">
+
+            <button type="submit">Uji Validasi</button>
+
+        </form>
+
+        <% if (validasi !== null) { %>
+
+            <% if (validasi.errors.length > 0) { %>
+
+                <div class="error">
+                    <strong>Input ditolak oleh server</strong>
+
+                    <% validasi.errors.forEach(error => { %>
+                        <p><%= error %></p>
+                    <% }) %>
+                </div>
+
+            <% } else { %>
+
+                <div class="result">
+                    <strong>Input valid</strong>
+                    <pre><%= JSON.stringify(validasi.data, null, 2) %></pre>
+                </div>
+
+            <% } %>
+
+        <% } %>
+
+    </section>
+
+
+    <!-- 2. Sanitasi Input -->
+    <section class="card">
+        <h2>2. Input Sanitization</h2>
+
+        <form action="/security" method="POST">
+
+            <input type="hidden" name="jenis" value="sanitasi">
+
+            <label>Masukkan Teks</label>
+
+            <input type="text" name="teks"
+                   placeholder="Masukkan teks dengan spasi">
+
+            <button type="submit">Uji Sanitasi</button>
+
+        </form>
+
+        <% if (sanitasi !== null) { %>
+
+            <div class="result">
+
+                <strong>Sebelum sanitasi:</strong>
+                <pre>"<%= sanitasi.sebelum %>"</pre>
+
+                <p>Jumlah karakter:
+                    <%= sanitasi.sebelum.length %>
+                </p>
+
+                <strong>Sesudah sanitasi:</strong>
+                <pre>"<%= sanitasi.sesudah %>"</pre>
+
+                <p>Jumlah karakter:
+                    <%= sanitasi.sesudah.length %>
+                </p>
+
+            </div>
+
+        <% } %>
+
+    </section>
+
+
+    <!-- 3. HTML Escaping -->
+    <section class="card">
+        <h2>3. HTML Escaping</h2>
+
+        <form action="/security" method="POST">
+
+            <input type="hidden" name="jenis" value="escaping">
+
+            <label>Pilih Payload Pengujian</label>
+
+            <select name="contoh">
+                <option value="bold">
+                    Tag HTML Bold
+                </option>
+                <option value="image">
+                    Tag HTML Image
+                </option>
+            </select>
+
+            <button type="submit">Uji HTML Escaping</button>
+
+        </form>
+
+        <% if (input !== '') { %>
+
+            <div class="result">
+
+                <h3>Auto-Escape</h3>
+
+                <p>HTML ditampilkan sebagai teks:</p>
+
+                <pre><%= input %></pre>
+
+                <h3>Raw HTML</h3>
+
+                <p>Markup diproses dalam iframe terisolasi:</p>
+
+                <iframe
+                    title="Demo Raw HTML"
+                    sandbox
+                    srcdoc="<%= '<meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src \'none\'; form-action \'none\'&quot;>' + rawHTML %>">
+                </iframe>
+
+                <p>
+                    JavaScript sengaja dinonaktifkan dalam
+                    iframe agar demonstrasi tetap aman.
+                </p>
+
+            </div>
+
+        <% } %>
+
+    </section>
+
+
+    <!-- 4. SQL Injection -->
+    <section class="card">
+        <h2>4. SQL Injection</h2>
+
+        <p>Pencarian data biaya layanan dari PostgreSQL.</p>
+
+        <form action="/security" method="POST">
+
+            <input type="hidden" name="jenis" value="sql">
+
+            <label>Cari Nama Layanan</label>
+
+            <input type="text" name="keyword"
+                   value="<%= keyword %>"
+                   placeholder="Masukkan kata pencarian">
+
+            <button type="submit">Cari Data</button>
+
+        </form>
+
+        <% if (hasil !== null) { %>
+
+            <div class="result">
+
+                <p>Kata pencarian: <%= keyword %></p>
+
+                <p>Jumlah hasil: <%= hasil.length %></p>
+
+                <% if (hasil.length === 0) { %>
+
+                    <p>Tidak ada data yang ditemukan.</p>
+
+                <% } else { %>
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nama Layanan</th>
+                                <th>Tarif</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <% hasil.forEach(item => { %>
+
+                                <tr>
+                                    <td><%= item.id %></td>
+                                    <td><%= item.nama %></td>
+                                    <td>Rp <%= item.tarif %></td>
+                                </tr>
+
+                            <% }) %>
+
+                        </tbody>
+                    </table>
+
+                <% } %>
+
+            </div>
+
+        <% } %>
+
+    </section>
+
+
+    <!-- 5. XSS -->
+    <section class="card">
+
+        <h2>5. Cross-Site Scripting (XSS)</h2>
+
+        <p>
+            Pengujian XSS dilakukan menggunakan fitur
+            chatbot Medi-Chat yang sudah tersedia.
+        </p>
+
+        <a href="/medichat" class="btn">
+            Buka Chatbot Medi-Chat
+        </a>
+
+    </section>
+
+    <a href="/" class="btn">Kembali ke Beranda</a>
+
+</main>
+
+</body>
+</html>
