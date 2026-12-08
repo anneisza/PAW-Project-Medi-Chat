@@ -11,6 +11,9 @@ router.use('/api/pengumuman', require('./pengumuman'));
 router.use('/api/chat', require('./chat'));
 router.use('/api', require('./api'));
 
+// Tambahan Week 12
+router.use('/security', require('./security.routes'));
+
 router.use('/', require('./adminPages'));
 router.use('/', require('./web'));
 
