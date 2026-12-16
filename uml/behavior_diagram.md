@@ -3,32 +3,32 @@
 Diagram perilaku menggambarkan interaksi dinamis, alur kerja sistem, skenario penggunaan, serta perubahan status pada aplikasi maupun proses pengujian.
 
 ### B1. Use Case Diagram
-* **File Referensi:** [`Diagram/Behavior/Usecase.png`](Diagram/Behavior/Usecase.png)
-* **Deskripsi:** Mengidentifikasi aktor yang terlibat dalam sistem—yaitu **Pemilik UMKM**, **Mahasiswa (Penguji)**, dan **Layanan AI**—beserta fungsionalitas utama yang dapat diakses atau dijalankan oleh masing-masing aktor.
+- **File Referensi:** [`../Diagram/Behavior/Usecase.png`](../Diagram/Behavior/Usecase.png)
+- **Deskripsi:** Mengidentifikasi aktor yang terlibat dalam sistem—yaitu **Pemilik UMKM**, **Mahasiswa (Penguji)**, dan **Layanan AI**—beserta fungsionalitas utama yang dapat diakses atau dijalankan oleh masing-masing aktor.
 
 ### B2. Activity Diagram
-* **File Referensi:** [`Diagram/activity/ACTIVITYDIAGRAM.fix.png`](Diagram/activity/ACTIVITYDIAGRAM.fix.png)
-* **Deskripsi:** Memvisualisasikan alur proses endpoint `POST /api/ai/generate-konten`, dimulai dari tahap validasi klien hingga pengiriman respons, termasuk penanganan cabang status HTTP `400` (Bad Request), `404` (Not Found), dan `500` (Internal Server Error).
+- **File Referensi:** [`../Diagram/activity/ACTIVITYDIAGRAM.fix.png`](../Diagram/activity/ACTIVITYDIAGRAM.fix.png)
+- **Deskripsi:** Memvisualisasikan alur proses endpoint `POST /api/ai/generate-konten`, dimulai dari tahap validasi klien hingga pengiriman respons, termasuk penanganan cabang status HTTP `400` (Bad Request), `404` (Not Found), dan `500` (Internal Server Error).
 
 ### B3. Sequence Diagram (Aplikasi)
-* **File Referensi:** [`Diagram/Behavior/Sequence diagram (aplikasi).jpg`](Diagram/Behavior/Sequence%20diagram%20(aplikasi).jpg)
-* **Deskripsi:** Menggambarkan urutan pertukaran pesan (*message passing*) secara kronologis antar objek saat Pemilik UMKM melakukan permintaan pembuatan konten promosi.
+- **File Referensi:** [`../Diagram/Behavior/Sequence diagram (aplikasi).jpg`](../Diagram/Behavior/Sequence%20diagram%20(aplikasi).jpg)
+- **Deskripsi:** Menggambarkan urutan pertukaran pesan (*message passing*) secara kronologis antar objek saat Pemilik UMKM melakukan permintaan pembuatan konten promosi.
 
 ### B4. Sequence Diagram (Pengujian)
-* **File Referensi:** [`Diagram/Behavior/Sequence diagram (pengujian ...).jpg`](Diagram/Behavior/Sequence%20diagram%20(pengujian%20...).jpg)
-* **Deskripsi:** Menggambarkan urutan eksekusi pengujian otomatis saat Mahasiswa menjalankan perintah `npm test`, mulai dari pemuatan skenario uji, pemanggilan mock/API, hingga pembuatan ringkasan hasil pengujian.
+- **File Referensi:** [`../Diagram/Behavior/Sequence diagram (pengujian ...).jpg`](../Diagram/Behavior/Sequence%20diagram%20(pengujian%20...).jpg)
+- **Deskripsi:** Menggambarkan urutan eksekusi pengujian otomatis saat Mahasiswa menjalankan perintah `npm test`, mulai dari pemuatan skenario uji, pemanggilan mock/API, hingga pembuatan ringkasan hasil pengujian.
 
 ### B5. State Diagram
-* **File Referensi:** `Diagram/state diagram/`
-  * [`pesan chat.png`](Diagram/state%20diagram/pesan%20chat.png)
-  * [`sesi admin.png`](Diagram/state%20diagram/sesi%20admin.png)
-  * [`status jadwal.png`](Diagram/state%20diagram/status%20jadwal.png)
-* **Deskripsi:** Memodelkan perpindahan status (*state transitions*) antarmuka selama siklus pengujian berlangsung, mulai dari tahap validasi klien, proses pengiriman permintaan, hingga penerimaan dan evaluasi respons.
+- **File Referensi:** `../Diagram/state diagram/`
+  - [`pesan chat.png`](../Diagram/state%20diagram/pesan%20chat.png)
+  - [`sesi admin.png`](../Diagram/state%20diagram/sesi%20admin.png)
+  - [`status jadwal.png`](../Diagram/state%20diagram/status%20jadwal.png)
+- **Deskripsi:** Memodelkan perpindahan status (*state transitions*) antarmuka selama siklus pengujian berlangsung, mulai dari tahap validasi klien, proses pengiriman permintaan, hingga penerimaan dan evaluasi respons.
 
 ---
 
 ## 📝 Catatan Teknis
 
-* **Penamaan Entitas:** Seluruh nama kelas, metode, dan fungsi di dalam diagram merujuk langsung pada implementasi kode sumber aktual di dalam folder `src/`.
-* **Sintaks Mermaid:** Untuk diagram Use Case dan Component, representasi menggunakan sintaks `flowchart` karena Mermaid belum menyediakan tipe diagram bawaan khusus untuk kedua jenis tersebut.
-* **Konteks State Diagram (B5):** Diagram status yang disertakan secara spesifik menggambarkan alur siklus pengujian (*test flow*), bukan alur penggunaan aplikasi secara umum.
+- **Penamaan Entitas:** Seluruh nama kelas, metode, dan fungsi di dalam diagram merujuk langsung pada implementasi kode sumber aktual di dalam folder `src/`.
+- **Sintaks Mermaid:** Untuk diagram Use Case dan Component, representasi menggunakan sintaks `flowchart` karena Mermaid belum menyediakan tipe diagram bawaan khusus untuk kedua jenis tersebut.
+- **Konteks State Diagram (B5):** Diagram status yang disertakan secara spesifik menggambarkan alur siklus pengujian (*test flow*), bukan alur penggunaan aplikasi secara umum.
