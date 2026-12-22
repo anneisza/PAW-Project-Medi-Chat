@@ -13,16 +13,17 @@ Diagram perilaku menggambarkan interaksi dinamis, alur kerja sistem, skenario pe
 - **Deskripsi:** Memvisualisasikan alur proses endpoint `POST /api/ai/generate-konten`, dimulai dari tahap validasi klien hingga pengiriman respons, termasuk penanganan cabang status HTTP `400` (Bad Request), `404` (Not Found), dan `500` (Internal Server Error).
 
 ### B3. Sequence Diagram (Aplikasi)
-- **File Referensi:** [`../Diagram/Behavior/Sequence diagram (aplikasi).jpg`](../Diagram/Behavior/Sequence%20diagram%20(aplikasi).jpg)
-- ![Sequence Diagram Aplikasi](../Diagram/Behavior/Sequence%20diagram%20(aplikasi).jpg)
-- **Deskripsi:** Menggambarkan urutan pertukaran pesan (*message passing*) secara kronologis antar objek saat Pemilik UMKM melakukan permintaan pembuatan konten promosi.
+- File Referensi: `../Diagram/Behavior/Sequence diagram (aplikasi).png`
+- !Sequence Diagram Aplikasi
+- Deskripsi: Menggambarkan urutan pertukaran pesan (*message passing*) secara kronologis antar objek saat Pemilik UMKM melakukan permintaan pembuatan konten promosi.
 
 ### B4. Sequence Diagram (Pengujian Keamanan)
-- **File Referensi:** [`../Diagram/Behavior/Sequence diagram (pengujian keamanan).jpg`](../Diagram/Behavior/Sequence%20diagram%20(pengujian%20keamanan).jpg)
-- ![Sequence Diagram Pengujian Keamanan](../Diagram/Behavior/Sequence%20diagram%20(pengujian%20keamanan).jpg)
-- **Deskripsi:** Menggambarkan urutan interaksi saat Mahasiswa melakukan pengujian keamanan chatbot menggunakan payload Cross-Site Scripting (XSS). Proses dimulai dari pengiriman pesan melalui browser, diteruskan ke `chat.js`, server Express, dan `chatController`, kemudian sistem memproses pesan serta mengembalikan respons yang ditampilkan sebagai teks biasa sehingga script tidak dieksekusi.
-
+- File Referensi: `../Diagram/Behavior/Sequence diagram (pengujian keamanan).png`
+- !Sequence Diagram Pengujian Keamanan
+- Deskripsi: Menggambarkan urutan interaksi saat Mahasiswa melakukan pengujian keamanan chatbot menggunakan payload Cross-Site Scripting (XSS). Proses dimulai dari pengiriman pesan melalui browser, diteruskan ke chat.js, server Express, dan chatController, kemudian sistem memproses pesan serta mengembalikan respons yang ditampilkan sebagai teks biasa sehingga script tidak dieksekusi.
 ### B5. State Diagram
+
+
 - **File Referensi:** `../Diagram/state diagram/`
   - [`pesan chat.png`](../Diagram/state%20diagram/pesan%20chat.png)
   - [`sesi admin.png`](../Diagram/state%20diagram/sesi%20admin.png)
