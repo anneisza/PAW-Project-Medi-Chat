@@ -1,13 +1,26 @@
 //ini rev
 //file baru
 
-const model = require('../models/biayaModel');
+const model = require('../services/biayaService');
 const makeController = require('../utils/makeController');
 const kat = require('../utils/kategori');
+const { notifyCrud } = require('../utils/telegramNotify');
+const { formatRupiah } = require('../utils/format');
+
+// umum dan cito bernilai null di luar kategori Visite
+const rupiah = (n) => (n === null || n === undefined ? null : formatRupiah(n));
 
 module.exports = makeController({
   model,
   label: 'biaya',
+  onSuccess: (aksi, d) =>
+    notifyCrud('Biaya Layanan', aksi, {
+      Kategori: d.kategori,
+      'Tindakan/Kelas': d.nama,
+      [d.kategori === kat.VISITE ? 'Tarif dr. Spesialis' : 'Tarif']: rupiah(d.tarif),
+      'Tarif dr. Umum': rupiah(d.umum),
+      'Cito/Libur': rupiah(d.cito),
+    }),
   // tarif dr. umum dan cito wajib hanya untuk kategori Visite
   fields: (body) => {
     const visite = body.kategori === kat.VISITE;

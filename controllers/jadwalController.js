@@ -1,5 +1,6 @@
 //ini rev
-const model = require('../models/jadwalModel');
+const model = require('../services/jadwalService');
+const { notifyCrud } = require('../utils/telegramNotify');
 const makeController = require('../utils/makeController');
 
 // "08.00" atau "08:00" menjadi menit; null kalau format salah
@@ -21,6 +22,15 @@ const cekJam = (v) => {
 module.exports = makeController({
   model,
   label: 'jadwal',
+  onSuccess: (aksi, d) =>
+    notifyCrud('Jadwal Layanan', aksi, {
+      Layanan: d.layanan,
+      Dokter: d.dokter,
+      Ruangan: d.ruangan,
+      Hari: d.hari,
+      Jam: d.jam,
+      Status: d.status,
+    }),
   fields: [
     { key: 'layanan', label: 'Layanan', type: 'text', max: 100 },
     { key: 'dokter', label: 'Nama dokter', type: 'text', max: 100 },
