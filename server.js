@@ -8,6 +8,7 @@ const config = require('./config');
 const db = require('./config/database');
 const logger = require('./middlewares/logger');
 const routes = require('./routes');
+const { initBot } = require('./bot/handles/bot');
 
 const app = express();
 
@@ -67,6 +68,7 @@ async function startServer() {
 
     app.listen(config.port, () => {
       console.log(`MediChat berjalan di http://localhost:${config.port}`);
+      initBot();
     });
   } catch (error) {
     console.error('Koneksi database gagal:', error.message);

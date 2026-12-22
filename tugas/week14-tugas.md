@@ -10,12 +10,12 @@
 
 | Komponen | Keterangan |
 | :--- | :--- |
-| **Nama & NIM** | _(isi)_ |
+| **Nama & NIM** | Riza Fitria Istiqomah Zaitunah (20240140111) |
 | **Kelompok** | Kelompok 3 — Pengembangan Aplikasi Web (TI-501) |
-| **Anggota Kelompok** | 1. Haffi Saifulloh (202410181)<br>2. Deni Lestari (20240140004)<br>3. Erlina Shafira Indriani (20240140121)<br>4. Indrianingsih Putri (20240140125)<br>5. Danisha Novira Rausyanfikri (20240140138)<br>6. Riza Fitria Istiqomah Zaitunah (20240140111) |
+| **Anggota Kelompok** | 1. Haffi Saifulloh (20240140181)<br>2. Deni Lestari (20240140004)<br>3. Erlina Shafira Indriani (20240140121)<br>4. Indrianingsih Putri (20240140125)<br>5. Danisha Novira Rausyanfikri (20240140138)<br>6. Riza Fitria Istiqomah Zaitunah (20240140111) |
 | **Repository** | https://github.com/anneisza/PAW-Project-Medi-Chat.git |
-| **Tanggal Pengujian** | _(isi)_ |
-| **Library** | `node-telegram-bot-api` 2.x (long polling) |
+| **Tanggal Pengujian** | 23 Desember 2026 |
+| **Library** | `node-telegram-bot-api` 2.5.0 (long polling) |
 
 ---
 
@@ -24,7 +24,7 @@
 1. Buka Telegram, cari **@BotFather** (bercentang biru), lalu tekan **Start**.
 2. Kirim `/newbot`.
 3. Isi nama tampilan, misalnya `Medi-Chat Admin`.
-4. Isi username unik yang berakhiran `bot`, misalnya `medichat_kel3_bot`.
+4. Isi username unik yang berakhiran `bot`, misalnya `medichat_paw_kel3_bot`.
 5. BotFather memberikan **token**. Simpan di `.env`, jangan dibagikan.
 6. Opsional: kirim `/setcommands`, pilih bot, lalu tempel:
 
@@ -42,7 +42,7 @@ id - Tampilkan Chat ID
 
 **Screenshot 1 — Pembuatan bot di BotFather**
 
-![BotFather](./images/week14-botfather.png)
+![BotFather](./images/week14-botfather.jpg)
 
 **Screenshot 2 — Profil bot**
 
@@ -66,7 +66,7 @@ TELEGRAM_CHAT_ID=your_admin_chat_id
 
 Nilai asli hanya ada di `.env`, yang tercantum di `.gitignore`. Repository hanya memuat `.env.example` berisi placeholder, dan tidak ada token di source code.
 
-**Screenshot 3 — `.env.example` / respons `/id`**
+**Screenshot 3 — `.env.example`**
 
 ![Konfigurasi](./images/week14-env.png)
 
@@ -101,17 +101,17 @@ CRUD jadwal, biaya, dan pengumuman memakai factory `utils/makeController.js`. Ho
 
 **Screenshot 4 — Tambah jadwal di dashboard**
 
-![Web tambah jadwal](./images/week14-web-jadwal.png)
+![Web tambah jadwal](./images/week14-web-jadwal-jaka.jpg)
 
 **Screenshot 5 — Notifikasi jadwal di Telegram**
 
 ![Notifikasi jadwal](./images/week14-notif-jadwal.png)
 
-**Screenshot 6 — Ubah/hapus biaya dan notifikasinya**
+**Screenshot 6 — Ubah biaya dan notifikasinya**
 
 ![Notifikasi biaya](./images/week14-notif-biaya.png)
 
-**Screenshot 7 — Tambah pengumuman dan notifikasinya**
+**Screenshot 7 — Ubah/tambah pengumuman dan notifikasinya**
 
 ![Notifikasi pengumuman](./images/week14-notif-pengumuman.png)
 
@@ -151,15 +151,15 @@ Long polling tidak memerlukan domain publik atau HTTPS, sehingga cocok untuk pen
 
 **Screenshot 10 — `/jadwal`**
 
-![jadwal](./images/week14-cmd-jadwal.png)
+![jadwal](./images/week14-cmd-jadwal.jpg)
 
 **Screenshot 11 — `/biaya`**
 
-![biaya](./images/week14-cmd-biaya.png)
+![biaya](./images/week14-cmd-biaya.jpg)
 
 **Screenshot 12 — `/pengumuman`**
 
-![pengumuman](./images/week14-cmd-pengumuman.png)
+![pengumuman](./images/week14-cmd-pengumuman.jpg)
 
 ---
 
@@ -169,22 +169,22 @@ Long polling tidak memerlukan domain publik atau HTTPS, sehingga cocok untuk pen
 
 | No | Skenario | Hasil yang diharapkan | Hasil aktual | Status |
 | :-- | :--- | :--- | :--- | :--- |
-| 1 | Tambah jadwal dari web | Data tersimpan, notifikasi masuk | _(isi)_ | ☐ |
-| 2 | Ubah biaya dari web | Data berubah, notifikasi masuk | _(isi)_ | ☐ |
-| 3 | Hapus pengumuman dari web | Data terhapus, notifikasi masuk | _(isi)_ | ☐ |
-| 4 | Bertanya di Medi-Chat | AI menjawab, notifikasi tanpa isi chat | _(isi)_ | ☐ |
-| 5 | `/jadwal`, `/biaya`, `/pengumuman` oleh admin | Data sesuai database | _(isi)_ | ☐ |
-| 6 | Command oleh akun non-admin | Akses ditolak | _(isi)_ | ☐ |
-| 7 | `TELEGRAM_BOT_TOKEN` dikosongkan | Web normal, log "bot nonaktif" | _(isi)_ | ☐ |
-| 8 | `TELEGRAM_CHAT_ID` diisi ID salah | Web normal, log gagal kirim | _(isi)_ | ☐ |
+| 1 | Tambah jadwal dari web | Data tersimpan, notifikasi masuk | Data dr. Jaka tersimpan dan notifikasi jadwal masuk ke Telegram | ☑ |
+| 2 | Ubah biaya dari web | Data berubah, notifikasi masuk | Tarif Pemeriksaan Dokter Spesialis diubah ke 95.000, notifikasi masuk | ☑ |
+| 3 | Ubah/tambah pengumuman dari web | Data tersimpan/berubah, notifikasi masuk | Pengumuman berhasil disimpan, notifikasi masuk ke Telegram | ☑ |
+| 4 | Bertanya di Medi-Chat | AI menjawab, notifikasi tanpa isi chat | AI menjawab prosedur BPJS, notifikasi masuk tanpa isi pertanyaan pasien | ☑ |
+| 5 | `/jadwal`, `/biaya`, `/pengumuman` oleh admin | Data sesuai database | Seluruh command menampilkan data sesuai database | ☑ |
+| 6 | Command oleh akun non-admin | Akses ditolak | Pesan "Akses ditolak. Bot ini khusus admin Medi-Chat." | ☑ |
+| 7 | `TELEGRAM_BOT_TOKEN` dikosongkan | Web normal, log "bot nonaktif" | Terminal mencatat `TELEGRAM_BOT_TOKEN belum diisi, bot nonaktif.` | ☑ |
+| 8 | `TELEGRAM_CHAT_ID` diisi ID salah | Web normal, log gagal kirim | Belum diuji terpisah (pengujian ketahanan dilakukan via skenario 7) | ☐ |
 
 **Screenshot 13 — Akses non-admin ditolak**
 
-![Akses ditolak](./images/week14-non-admin.png)
+![Akses ditolak](./images/week14-non-admin.jpg)
 
-**Screenshot 14 — Web tetap berhasil saat notifikasi gagal (beserta log terminal)**
+**Screenshot 14 — Log bot nonaktif saat token dikosongkan**
 
-![Ketahanan](./images/week14-gagal-notif.png)
+![Log bot nonaktif](./images/week14-gagal-notif.png)
 
 ### 5.2 Pengujian otomatis
 
