@@ -2,6 +2,7 @@
 
 const { askGemini } = require('../services/geminiService');
 const sendResponse = require('../utils/response');
+const { notifyAdmin } = require('../utils/telegramNotify');
 
 const GENERIC_ERROR =
   'Maaf, layanan chatbot sedang tidak tersedia. Silakan coba lagi beberapa saat lagi.';
@@ -25,10 +26,17 @@ async function chat(req, res) {
     // req.body.message sudah divalidasi dan di-trim oleh validateChatInput
     const reply = await askGemini(req.body.message);
 
-    return sendResponse(res, {
+    sendResponse(res, {
       message: 'Berhasil',
       data: { reply },
     });
+
+    // Isi pertanyaan/jawaban sengaja tidak dikirim (dapat memuat data kesehatan)
+    notifyAdmin(
+      'Pertanyaan Baru di Medi-Chat AI',
+      { Waktu: new Date().toLocaleString('id-ID', { timeZone: 'Asia/Jakarta' }) },
+      'Berhasil dijawab AI'
+    );
   } catch (err) {
     console.error(
       '[chatController] Gagal memproses chat:',
