@@ -17,10 +17,10 @@ Diagram perilaku menggambarkan interaksi dinamis, alur kerja sistem, skenario pe
 - ![Sequence Diagram Aplikasi](../Diagram/Behavior/Sequence%20diagram%20(aplikasi).jpg)
 - **Deskripsi:** Menggambarkan urutan pertukaran pesan (*message passing*) secara kronologis antar objek saat Pemilik UMKM melakukan permintaan pembuatan konten promosi.
 
-### B4. Sequence Diagram (Pengujian)
-- **File Referensi:** [`../Diagram/Behavior/Sequence diagram (pengujian ...).jpg`](../Diagram/Behavior/Sequence%20diagram%20(pengujian%20...).jpg)
-- ![Sequence Diagram Pengujian](../Diagram/Behavior/Sequence%20diagram%20(pengujian%20...).jpg)
-- **Deskripsi:** Menggambarkan urutan eksekusi pengujian otomatis saat Mahasiswa menjalankan perintah `npm test`, mulai dari pemuatan skenario uji, pemanggilan mock/API, hingga pembuatan ringkasan hasil pengujian.
+### B4. Sequence Diagram (Pengujian Keamanan)
+- **File Referensi:** [`../Diagram/Behavior/Sequence diagram (pengujian keamanan).jpg`](../Diagram/Behavior/Sequence%20diagram%20(pengujian%20keamanan).jpg)
+- ![Sequence Diagram Pengujian Keamanan](../Diagram/Behavior/Sequence%20diagram%20(pengujian%20keamanan).jpg)
+- **Deskripsi:** Menggambarkan urutan interaksi saat Mahasiswa melakukan pengujian keamanan chatbot menggunakan payload Cross-Site Scripting (XSS). Proses dimulai dari pengiriman pesan melalui browser, diteruskan ke `chat.js`, server Express, dan `chatController`, kemudian sistem memproses pesan serta mengembalikan respons yang ditampilkan sebagai teks biasa sehingga script tidak dieksekusi.
 
 ### B5. State Diagram
 - **File Referensi:** `../Diagram/state diagram/`
